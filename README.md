@@ -14,6 +14,14 @@ An edge joins points at distance at least $\ell$. The two constructions make dif
 
 The arguments require no numerical verification. Run `tectonic main.tex` to build the PDF. The supplied copy was built with Tectonic 0.17.0 and `SOURCE_DATE_EPOCH=1798502400`. The timestamp is fixed for reproducibility. It does not record the date of discovery or publication.
 
+## A fixed unit star for all ten Kempe pairs
+
+[Companion note](fixed.pdf) · [LaTeX source](fixed.tex)
+
+In the [fixed-graph construction of the first paper](main.pdf#page=3), the five neighbors approach a common limit. [Theorem 1 of this note](fixed.pdf#page=1) keeps the vertex and all five neighbors at fixed positions, with five edges of length exactly one. For every sufficiently high threshold below one, one coloring after deletion realizes all ten pairs in the same body of constant width one. The examples remain four-colorable. Internal vertices on the paths can still approach each other.
+
+Build the note with `tectonic fixed.tex`. The supplied copy uses Tectonic 0.17.0 and `SOURCE_DATE_EPOCH=1798569000`. The two papers use fixed build timestamps for reproducibility. These timestamps do not date discovery, writing or publication. The Git history records the separate versions.
+
 ## Contributions
 
 Siyuan Li organized this project and set its goals and review criteria. OpenAI Codex with GPT models developed the construction and proofs, wrote this paper and conducted internal reviews. There has been no independent human verification. We make no claim of priority or of optimality for the example size or short-edge bound.

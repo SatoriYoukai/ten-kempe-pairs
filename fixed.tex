@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A fixed unit star for all ten Kempe pairs},pdfauthor={Siyuan Li}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title{A fixed unit star for all ten Kempe pairs}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct near-diameter graphs in a single body of constant width one
+in $\R^4$. A vertex of degree five and its five neighbors stay fixed as
+the threshold tends to one. All five incident edges have length one.
+At every sufficiently high threshold below one, a single coloring
+after deletion of the vertex realizes all ten color pairs with the
+alternating paths and $4$-critical witnesses of Hexagon 2612.11433v1.
+The graphs have bounded order and chromatic number four.
+\end{abstract}
+
+\section{What stays fixed}
+
+In $G_\ell(X)$ join distinct points of $X\subset\R^4$ at distance
+at least $\ell$. Let $v$ have degree five in a finite graph $G$, with
+neighbors $y_i$ indexed by $I=\{-2,-1,0,1,2\}$. Suppose $H=G-v$ has
+a proper coloring with palette $I$ giving $y_i$ color $i$.
+
+For each $i\ne j$ we ask for an induced path $P$ in $H$ from $y_i$ to
+$y_j$ alternating between $i$ and $j$. Let $U$ be the union of the
+other three color classes. For each $q\in V(P)\cup\{v\}$ we require a
+$4$-critical subgraph $F_q\subseteq G[U\cup\{q\}]$ containing $q$ such
+that in \emph{every} $3$-coloring of $G[U]$ all three colors occur on
+the neighbors of $q$ in $F_q$. Here $4$-critical means that four colors
+are necessary and sufficient, and every proper subgraph is $3$-colorable.
+We use this form of the ten-pair condition. It fulfills the conclusion of
+\cite[Proposition~6.1]{B}, which also allows a larger $3$-colorable set
+$U$ disjoint from $P$.
+
+The question is whether one coloring can realize all ten pairs in
+the setting below \cite[p.~13, after Proposition~6.2]{B}. In the
+fixed-graph construction of \cite[Section~3]{L}, the five neighbors
+approach a common limit. Here even their positions can be fixed.
+
+\begin{theorem}\label{thm:fixed}
+For $2\sqrt2/3<\lambda<1$ and every sufficiently large odd $m$ there
+exist a convex body $K\subset\R^4$ of constant width one and six
+distinct points $v,y_i$ in $K$, with $|v-y_i|=1$ for all $i\in I$,
+such that $G_\lambda(K)$ contains no $K_4$. For every $\ell<1$
+sufficiently close to one, $K$ contains a set $X_\ell$ of $5m+16$
+points including these six, with the following properties.
+The graph $G_\ell(X_\ell)$ has chromatic number four and a unique
+vertex of degree five, namely $v$, with neighbors precisely $y_i$.
+After deleting $v$, a single coloring as above satisfies the ten-pair condition
+and every two classes induce a connected graph.
+\end{theorem}
+
+\section{Moving the marked row to a leaf}
+
+Take a wheel $Q$ with odd rim of length $m\ge5$ and hub $p$. Attach a
+leaf $o$ at $p$ to obtain $Q'$. Finally add a second hub with the same
+neighbors as $p$, including $o$, and no edge to $p$. Denote this last
+graph by $D$. It is connected, has minimum degree two and has chromatic
+number four by the odd wheel and the fact that the hubs can share a color.
+
+Use the product construction of \cite[Section~2]{L} with $o$ marked.
+The graph $H=D\times K_5$ has rows indexed by $x\in V(D)$ and columns
+by $i\in I$, with
+\[
+        (x,i)\sim(y,j)\quad\Longleftrightarrow\quad
+        xy\in E(D)\ \text{and}\ i\ne j .
+\]
+Add $v$ adjacent just to $y_i=(o,i)$ for $i\in I$. This gives
+$5(m+3)+1$ vertices. Each product vertex already has degree at least
+eight in $H$. A $4$-coloring of $D$ colors $H$ by row and leaves a
+color for $v$.
+
+Color $H$ now by column. Any two columns induce a connected graph,
+since walks of either parity between any two vertices of $D$ exist
+by a detour around an odd cycle. Lift such a walk by alternating
+columns. Thus each two-color Kempe change merely renames colors.
+A shortest path between the two marked vertices in those columns
+is induced, and we take it for $P$.
+
+The other three columns form $D\times K_3$, uniquely $3$-colorable up
+to permutation by Greenwell and Lov\'asz \cite[Corollary~1]{GL}.
+Indeed, a row with three different colors forces the same pattern
+in each neighboring row and hence throughout. Otherwise each row
+has a repeated color, absent from every neighboring row. Choosing it
+in each row would $3$-color $D$.
+
+Each $q\in V(P)\cup\{v\}$ has a neighbor in each of these three
+columns. Thus $G[U\cup\{q\}]$ needs four colors, which also proves
+$\chi(G)=4$. Take an inclusion-minimal non-$3$-colorable subgraph
+$F_q$ there. It contains $q$ and is $4$-critical. A $3$-coloring of
+$G[U]$ missing a color on the neighbors of $q$ in $F_q$ would restrict
+and extend to a $3$-coloring of $F_q$, a contradiction.
+
+It remains to realize the product geometrically. We first use $Q'$
+instead of $D$. This lets us fix the entire leaf row while varying
+the hub row. We duplicate the latter only at the end.
+
+\section{A circle for the five fixed neighbors}
+
+Work first in $\R^3$. Put
+\[
+ \theta=\pi/m,\qquad a=\frac1{2\cos(\theta/2)},\qquad
+ h=\sqrt{1-a^2},\qquad R=\frac1{2h}.
+\]
+Since $R\to1/\sqrt3$ and $\lambda>2\sqrt2/3$, for all sufficiently
+large odd $m$ we may fix $R'$ with
+\[
+        1/2<R<R'<\sqrt{3/8}\,\lambda .
+\]
+Place $p=Re_3$ and take the regular horizontal $m$-gon of radius $a$
+centered at $(R-h)e_3$, with the two longitudes nearest zero at
+$\pm\theta$. All vertices, including $p$, have norm $R$ by $2Rh=1$.
+The unit distances are the spokes and the longest chords. The latter
+form the rim since $(m-1)/2$ is coprime to $m$. All other distances
+are smaller.
+
+We want five distinct points at distance one from both $p$ and a new
+point $w$, but strictly closer than one to the rim. Put
+\[
+ r_0=\frac{a\cos\theta}{\sqrt{a^2\cos^2\theta+h^2}}<a,\qquad
+ s=\sqrt{1-r^2},\qquad z=p+(r,0,-s).
+\]
+At $r=r_0$, the vector $z-p$ is the normalized sum of the two unit
+vectors from $p$ to the vertices at longitudes $\pm\theta$.
+Each summand has inner product at least $1/2$ with every rim direction
+from $p$, and the sum has norm less than two. Thus $|z-x|<1$ for
+every rim vertex $x$. Fix $r$ slightly above $r_0$ but below $a$ so
+that these inequalities persist. Also $|z|^2=R^2+1-2Rs<R^2$ since $s>h$.
+
+For $\kappa$ slightly above $r/s>a\cos\theta/h$ take
+\[
+ d=(1,0,\kappa),\qquad
+ \delta=\frac{2(\kappa s-r)}{1+\kappa^2},\qquad w=p-\delta d.
+\]
+Then $|w-z|=1$ by expansion. As $\kappa$ decreases to $r/s$, $\delta$
+tends to zero from above, while $(p-x)\cdot d\ge\kappa h-a\cos\theta$
+stays bounded away from zero for every rim vertex $x$.
+Since $p\cdot d=R\kappa>0$ as well, we can fix $\kappa$ so that
+$|w|<R$ and $w$ is strictly closer than one to every wheel vertex,
+with $0<|w-p|<1$.
+
+The two unit spheres about $p,w$ therefore meet in a circle through
+$z$. In any sufficiently small open arc about $z$ we can choose five
+distinct points $z_i$ of norm less than $R$, at pairwise distances
+less than one and at distance less than one from each rim vertex.
+We specify the arc below. In $\R^4$ the fixed points will be
+$v=(w,0)$ and $y_i=(z_i,0)$.
+
+\section{Separating the columns}
+
+Write $e=p-z$ and, for $x\in V(Q)$, set
+\[
+ \alpha_x=1+(x-p)\cdot e.
+\]
+Thus $\alpha_p=1$, while for rim vertices $\alpha_x=|x-z|^2/2$
+lies strictly between zero and $1/2$. Choose
+$0<\eta<\min_{xy\in E(Q)}\alpha_x\alpha_y$.
+For $i\in I$ we start with the displacements
+\[
+  2u_{x,i}=-C(x-z)-\alpha_x i^2 e-\eta(x-p).
+\]
+Choose $C>0$ large enough that for each \emph{ordered} wheel edge
+$xy$ and every $i$,
+\begin{equation}\label{eq:in}
+              2(x-y)\cdot u_{x,i}<-12.
+\end{equation}
+Indeed $2(x-y)\cdot(x-z)=1+|x-z|^2-|y-z|^2>0$ since
+$x\ne z$ and $|y-z|\le1$. We need both orders for comparisons
+between different scales.
+
+Use the points and threshold
+\[
+ X_{x,i}(t)=(x+t^2u_{x,i},\alpha_x i t),\qquad
+ \ell(t)=\sqrt{1-Ct^2}
+\]
+for small $t>0$. On a wheel edge $xy$ the squared distance between
+copies $i,j$ is $1+t^2 B+t^4|u_{x,i}-u_{y,j}|^2$, where
+\begin{align*}
+ B&=2(x-y)\cdot(u_{x,i}-u_{y,j})+(\alpha_x i-\alpha_y j)^2\\
+  &=-C-\eta-(\alpha_x-\alpha_y)(\alpha_x i^2-\alpha_y j^2)
+         +(\alpha_x i-\alpha_y j)^2\\
+  &=-C-\eta+\alpha_x\alpha_y(i-j)^2.
+\end{align*}
+The coefficient is strictly below $-C$ within a column and strictly
+above $-C$ across columns. It is negative in both cases by
+\eqref{eq:in} and $|\alpha_x i-\alpha_y j|\le4$.
+
+\paragraph{Matching the fixed row.}
+Change only the hub displacements to
+\[
+                 2u_{p,i}=-(C+\varepsilon+i^2)(p-z_i).
+\]
+When $z_i=z$ and $\varepsilon=0$ these are the original displacements.
+Hence \eqref{eq:in} and the strict comparisons of the actual coefficients
+$B$ with $-C$ and zero persist for all $z_i$ in a sufficiently small
+arc about $z$ and all sufficiently small $\varepsilon\ge0$.
+The point of the change is that $|p-z_i|=|p-z_j|=1$ gives
+\[
+ |X_{p,i}(t)-y_j|^2
+ =1+t^2\left[-C-\varepsilon
+      +\tfrac12(C+\varepsilon+i^2)|z_i-z_j|^2\right]+t^4|u_{p,i}|^2.
+\]
+Shrink the arc and the upper bound on $\varepsilon$ so that every
+bracket stays negative. Now fix distinct $z_i$ in that arc and then
+choose $\varepsilon>0$ small enough also to satisfy
+\[
+          \varepsilon<\tfrac C2\min_{i\ne j}|z_i-z_j|^2 .
+\]
+The bracket is below $-C$ for $i=j$ and above it for $i\ne j$.
+
+For sufficiently small positive $t$ the strict quadratic comparisons
+decide all these pairs. The edges $vy_i$ have length one. Every other
+pair has limiting distance less than one and therefore stays below
+$\ell(t)$. The points are distinct by separation of the base points
+and, within each moving row, by $\alpha_x>0$. Thus after removing
+$v$ we have exactly $Q'\times K_5$, with $y_i$ in the leaf row.
+
+\section{One body and a second hub}
+
+Let $Y$ be the union of the fixed star and all the moving points for
+$0\le t\le t_0$, including the limiting wheel. We take $t_0>0$
+small enough for the preceding conclusions at every positive scale.
+For a wheel edge $xy$ and scales $t,u$, put $S=t^2+u^2$ and
+$M=\max_{x,i}|u_{x,i}|$. By \eqref{eq:in},
+\[
+ |X_{x,i}(t)-X_{y,j}(u)|^2
+ \le 1-12S+(2t+2u)^2+M^2S^2\le1-4S+M^2S^2.
+\]
+Choose $2M^2t_0^2<4$. The hub-to-leaf distances are at most one
+by the negative brackets above. All comparisons with base distance
+less than one hold uniformly for small $t_0$ by continuity and
+finiteness of the index sets. Similarly $Y$ lies in the closed ball
+of radius $R'$ about zero since all base norms are at most $R<R'$.
+
+Thus $Y$ has diameter one. Apply the completion lemma
+\cite[Lemma~2.1]{B} once to this union. Since $1/2<R'<1$ and
+$8(R')^2<3\lambda^2$, it gives a body $K$ of constant width one
+containing $Y$ with $G_\lambda(K)$ free of $K_4$.
+
+Finally, fix $0<t<t_0$ and keep the threshold $\ell(t)$ unchanged.
+Add $X_{p,i}(t')$ for all five columns at a common $t'\ne t$
+sufficiently close to $t$, with $0<t'<t_0$ and $|t'-t|<t/2$.
+These points belong to $K$. At $t'=t$ all squared distances are different from the
+squared threshold, even for coincident copies. Hence the added
+row has exactly the adjacencies of the hub row, with no edges within
+or between the two hub rows. Distinctness from other columns persists
+by continuity. In the same column the fourth coordinate separates
+the copies if $i\ne0$, and $u_{p,0}\ne0$ separates them if $i=0$.
+This realizes $D\times K_5$ together with $v$ as in Section~2.
+The thresholds $\ell(t)$ fill $(\ell(t_0),1)$,
+proving Theorem~\ref{thm:fixed}.
+
+The five neighbors have a fixed positive minimum separation. In
+contrast, copies of each wheel vertex still coalesce at scale
+$O(\sqrt{1-\ell})$, including the hub copies used inside the paths.
+We obtain no conclusion at threshold one or about the value of
+the four-dimensional Borsuk number.
+
+\paragraph{Contributions and scope.}
+Siyuan Li organized this project and set its goals and review criteria.
+OpenAI Codex with GPT models developed the construction and proofs,
+wrote this note and carried out the internal reviews. There has been
+no independent human verification. We make no claim of priority or
+optimality.
+
+\begin{thebibliography}{9}
+\bibitem{B} S{\l}awomir Borzdy\'nski (contributor),
+\emph{Kempe chains in near-diameter graphs in four dimensions},
+\href{https://hexagonmath.org/pdf/2612.11433v1}{Hexagon 2612.11433v1}
+(2026).
+\bibitem{GL} D. Greenwell and L. Lov\'asz,
+\href{https://doi.org/10.1007/BF01886093}{\emph{Applications of product colouring}},
+Acta Math. Acad. Sci. Hungar. \textbf{25} (1974), 335--340.
+\bibitem{L} S. Li, \emph{All ten color pairs in a near-diameter graph
+in four dimensions}, companion paper, Sections~2--3.
+\end{thebibliography}
+\end{document}

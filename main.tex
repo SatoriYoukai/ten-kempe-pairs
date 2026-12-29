@@ -1,0 +1,523 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={All ten color pairs in a near-diameter graph in four dimensions},pdfauthor={Siyuan Li}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title{All ten color pairs in a near-diameter graph\\in four dimensions}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer a question in Hexagon 2612.11433v1 about a vertex of degree five in
+a near-diameter graph. For one coloring of the graph with that vertex
+deleted, all ten color pairs admit induced alternating paths with the
+required $4$-critical witnesses. One example uses the same $31$-vertex
+graph at every threshold sufficiently close to one, inside a fixed body
+of constant width one in $\R^4$. The nearest extendible coloring differs
+at $16$ of the $30$ vertices. A second construction works in the ordinary
+ball of diameter one, where the minimum number of points for the
+ten-pair property has order $(1-\ell)^{-1}$ as the threshold $\ell$
+tends to one. Both constructions give $4$-colorable graphs.
+\end{abstract}
+\section{The question}
+
+For $X\subset\R^4$, write $G_\ell(X)$ for the graph joining distinct
+points at distance at least $\ell$. A $k$-coloring is a proper coloring
+from a palette of $k$ colors. A graph is $4$-critical if it has chromatic
+number four and every proper subgraph is $3$-colorable.
+
+Suppose $v$ has degree five in $G$ and $c$ is a $5$-coloring of
+$H=G-v$ giving the five neighbors $y_i$ of $v$ distinct colors
+$c(y_i)=i$. For a pair of colors $i,j$ consider the following condition
+from \cite[Proposition~6.1]{B}. There is an induced path $P$ in $H$
+from $y_i$ to $y_j$ alternating between $i$ and $j$, and a set
+$U\subseteq V(H)\setminus V(P)$ such that
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+\item $U$ contains the other three color classes and $G[U]$ is $3$-colorable.
+\item For each $z\in V(P)\cup\{v\}$ some $4$-critical subgraph
+$F_z\subseteq G[U\cup\{z\}]$ contains $z$.
+\item In every $3$-coloring of $G[U]$, all three colors occur among
+the neighbors of $z$ in $F_z$, for every such $z$.
+\end{enumerate}
+
+We call this the \emph{ten-pair condition} when it holds for all pairs
+with the same $v,c$. By \cite[Proposition~6.1]{B}, it holds for finite $G$ that are
+not $5$-colorable. The example in \cite[Proposition~6.2]{B} works for six pairs. The paper asks
+whether all ten are possible \cite[p.~13, after Proposition~6.2]{B}.
+
+\begin{theorem}\label{thm:main}
+There is a convex body $K\subset\R^4$ of constant width one with
+$G_{0.96}(K)$ free of $K_4$ such that for every $\ell<1$ sufficiently
+close to one there is a $31$-point set $X_\ell\subset K$ of diameter
+one with the following properties. The graph $G=G_\ell(X_\ell)$ has
+chromatic number four and a unique vertex $v$ of degree five. A single
+$5$-coloring $c$ of $H=G-v$ gives the five neighbors distinct colors and
+satisfies \textup{(i)--(iii)} with an induced alternating path for every
+color pair. In each case $U$ is exactly the union of the other three
+classes. Any two classes induce a connected graph.
+
+More generally, for any $2\sqrt{2}/3<\lambda<1$ one can replace $0.96$
+by $\lambda$ and $31$ by $5m+6$ for all sufficiently large odd $m$.
+\end{theorem}
+
+\begin{theorem}\label{thm:ball}
+Let $B$ be the closed ball of radius $1/2$ in $\R^4$. The graph
+$G_\lambda(B)$ is $K_4$-free for every $\lambda>\sqrt{2/3}$.
+For each $0.998\le\ell<1$ there is a finite $X_\ell\subset B$ with
+$\chi(G_\ell(X_\ell))=4$ and a unique vertex $v$ of degree five.
+A single frozen $5$-coloring of $G_\ell(X_\ell)-v$ gives its five
+neighbors distinct colors and satisfies the ten-pair condition, always
+with $U$ equal to the other three classes combined.
+The minimum size of a finite subset of $B$ realizing the ten-pair
+condition at threshold $\ell$ is $\Theta((1-\ell)^{-1})$ as $\ell\uparrow1$.
+\end{theorem}
+
+The first construction keeps the abstract graph fixed as $\ell$ varies.
+In the second, the odd girth of the entire graph $G_\ell(B)$ tends to
+infinity. The point set lies strictly inside $B$ and has diameter less
+than one, as permitted in the question. Neither construction decides the
+four-dimensional Borsuk problem.
+
+\section{Five copies of one vertex}
+
+The example in \cite[Theorem~1.2]{B} uses a product of an odd cycle
+with $K_4$ and a single universal vertex. Its color belongs to all four
+pairs that fail the condition. We put the distinguished vertex inside
+the first factor of a direct product, giving each color its own copy.
+
+Let $Q$ be a finite connected graph of chromatic number four with a
+marked vertex $o$. Form the direct product $Q\times K_5$, where
+\[
+ (x,i)\sim(y,j)\quad\Longleftrightarrow\quad
+ xy\in E(Q)\ \text{ and }\ i\ne j .
+\]
+We call the copies of $x$ a row, and the vertices with second coordinate
+$i$ a column. Color by column, $c(x,i)=i$. Adjoin $v$ adjacent precisely
+to $y_i=(o,i)$ for the five columns $i$.
+
+When $Q$ has minimum degree at least two, $v$ is the unique vertex of
+degree five, as each product vertex has degree at least eight. The
+graph has chromatic number four. A $4$-coloring $\varphi$ of $Q$
+colors the product by first coordinate, leaving any color other than
+$\varphi(o)$ for $v$. Conversely $x\mapsto (x,\varphi(x))$ embeds $Q$
+in the product.
+
+The ten-pair property even survives adding edges between distinct columns.
+Indeed, in the resulting $H$, any two columns induce a connected graph,
+since they contain $Q\times K_2$. Between any two vertices of $Q$ there
+are walks of both parities, by detouring around an odd cycle. Alternating
+the columns along such a walk lets us prescribe both end columns.
+Thus $c$ is \emph{frozen}. Swapping two colors on one connected component
+of their union can only rename the colors. For an earlier use of this
+principle with products of complete graphs see
+\cite[proof of Proposition~2.1(b)]{M}.
+
+Fix $i\ne j$. Take a shortest path from $y_i$ to $y_j$ in these two
+columns. This gives the induced alternating path $P$. Let $U$ be the
+union of the other three columns.
+
+The subgraph $Q\times K_3$ on $U$ has only the column coloring up to
+permutation. We recall the argument of Greenwell and Lov\'asz
+\cite[Corollary~1]{GL} in this case. In a $3$-coloring, a row with
+three distinct colors forces every adjacent row to agree in all three
+positions. This propagates throughout $Q$. Otherwise every row has
+a repeated color, absent from all neighboring rows. Choosing one such
+color per row would $3$-color $Q$.
+
+The column coloring of $G[U]$ therefore remains unique up to permutation.
+Every vertex outside $U$, including $v$, has a neighbor in each
+of the three columns of $U$. Thus for any such vertex $z$, the graph on $U\cup\{z\}$
+has chromatic number four. Take a subgraph $F_z$ minimal under inclusion
+among those not $3$-colorable. It is $4$-critical and contains $z$.
+If a $3$-coloring of $G[U]$ omitted a color on the neighbors of $z$
+in $F_z$, its restriction could be extended to $F_z$ with that color,
+a contradiction. This proves the condition for all ten pairs.
+
+\section{A fixed graph at every high threshold}
+
+Take $Q$ to be the wheel with hub $o$ and odd rim $C_m$, $m\ge5$.
+It is connected, has minimum degree three and needs four colors. Use
+the exact product in Section~2. For any rim edge $ab$, the path
+$(o,i),(a,j),(b,i),(o,j)$ already works.
+
+\paragraph{A wheel on a sphere.}
+With $e_1,\ldots,e_4$ the standard basis, put
+\[
+ a=\frac1{2\cos(\pi/(2m))},\qquad h=\sqrt{1-a^2},
+ \qquad R=\frac1{2h}.
+\]
+Take the vertices of a regular $m$-gon of radius $a$ in the plane
+$(R-h)e_3+\operatorname{span}(e_1,e_2)$. Its longest chords have
+length one and form a cycle, since the step $(m-1)/2$ is coprime
+to $m$. Use this cycle as the rim. The hub $o=Re_3$ is at distance
+one from each rim point. All these points have norm $R$ by $2Rh=1$.
+Thus $Q$ is their diameter graph.
+
+As odd $m$ increases from five, $R^2$ decreases from
+$(5-\sqrt5)/8$ to $1/3$ in the limit. In particular $1/2<R<0.59$.
+Put $w=(R-1)e_3$. Then $|o-w|=1$ and the squared distance from $w$
+to any rim point is $a^2+(1-h)^2=2(1-h)<1$.
+
+\paragraph{Five layers.}
+For $0<t\le1/100$, write $s_t=\sqrt{1-16t^2}$ and set
+\[
+ X_{\ell(t)}=\{s_t x+(i-3)t e_4:x\in V(Q),\ 1\le i\le5\}\cup\{w\},
+ \qquad \ell(t)=\sqrt{1-\tfrac{31}2t^2}.
+\]
+Here $w$ represents $v$ and the other points represent $(x,i)$.
+All are distinct. Over an edge $xy$ of $Q$, the squared distance
+between the copies in columns $i,j$ is
+\[
+            1-16t^2+(i-j)^2t^2 .
+\]
+This exceeds $\ell(t)^2$ precisely for distinct columns and is one
+for columns $1,5$. Over a nonedge, including $x=y$, the squared
+distance tends to a number strictly below one. The same holds between
+$w$ and the rim copies. Finally, the squared distance from $w$ to $y_i$ is
+\[
+ [1-R(1-s_t)]^2+(i-3)^2t^2
+ \ \ge\ 1-\frac{32R}{1+s_t}t^2
+ \ >\ 1-10t^2>\ell(t)^2 .
+\]
+There are only finitely many pairs for fixed $m$. Thus the threshold graph
+is exactly $G$ for all sufficiently small $t>0$, with all comparisons
+to the threshold strict. These $t$ give an entire interval of thresholds
+below one.
+
+\paragraph{Different scales.}
+The key point is that taking the union over all $t$ preserves diameter
+one. Let $Y$ be this union together with the original wheel at $t=0$.
+Every wheel copy has squared norm at most $s_t^2R^2+4t^2\le R^2$.
+For copies of $x,y\in V(Q)$ at scales $t,u$, the squared distance
+in the first three coordinates satisfies
+\[
+ |s_t x-s_u y|^2
+ =s_t s_u|x-y|^2+R^2(s_t-s_u)^2
+ \le \tfrac12(s_t^2+s_u^2)=1-8(t^2+u^2),
+\]
+since $R^2<1/2$. The last coordinate contributes at most
+$4(t+u)^2\le8(t^2+u^2)$. Distances to $w$ are at most one by
+$|w|=1-R$. This proves the assertion.
+
+Apply \cite[Lemma~2.1]{B} once, to $Y$. We obtain a convex body
+$K$ of constant width one containing $Y$ and contained in the closed
+ball of radius $R$ about zero. The radius bound comes from including
+the concentric ball of radius $1-R$ before completion. For four points
+$x_i\in K$ with mean $\bar x$,
+\[
+ \sum_{i<j}|x_i-x_j|^2=4\sum_i|x_i-\bar x|^2\le16R^2 .
+\]
+Hence $G_\lambda(K)$ contains no $K_4$ whenever $3\lambda^2>8R^2$.
+For $m=5$ we have $8R^2=5-\sqrt5<3(0.96)^2$.
+For $m=9$ one may take $\lambda=0.95$, since
+$\cos(\pi/18)>1-\tfrac12(\pi/18)^2>0.984$ gives $a^2<0.259$.
+The limit $R^2\to1/3$ gives the general statement of
+Theorem~\ref{thm:main}.
+
+\section{The ball of diameter one}
+
+For $K=B$, the four-point estimate of Section~3 gives the claimed
+exclusion of $K_4$. At $\lambda=\sqrt{2/3}$ an inscribed regular
+tetrahedron gives equality. For $1/2<\ell<1$, put
+$\delta=\sqrt{1-\ell^2}$. Every edge $xy$ of $G_\ell(B)$ satisfies
+\begin{equation}\label{eq:ball}
+             |x+y|\le\delta,\qquad |x|\ge\ell-1/2
+\end{equation}
+by the parallelogram and triangle inequalities. Along an odd closed walk,
+the alternating sum of the endpoint sums gives twice the starting point.
+Thus any such walk has length at least $(2\ell-1)/\delta$. Compare the spherical estimate in
+\cite[Lemma~2.2]{KM}.
+
+\paragraph{The base graph.}
+For an odd $m\ge5$ and an integer $L\ge2$, use vertices $o$ and
+$x_{k,j}$ with $0\le k\le L$ and $j\in\mathbb Z/m\mathbb Z$.
+Use the cycle in order of $j$ at level zero, the edges
+$x_{k,j}x_{k+1,j\pm1}$ for $k<L$, and all edges from $o$ to level $L$.
+The graph $Q$ is connected and has minimum degree three. This is a
+generalized Mycielski graph. Its chromatic number follows from
+Stiebitz's theorem \cite[Theorem~1]{MS}. We include an elementary
+winding argument. For the history of this proof for odd cycles,
+see \cite[p.~4]{GNRT}.
+
+A $3$-coloring of the cycle, repeated by index at every level, and a
+fourth color for $o$ suffice. Suppose three colors suffice for all of
+$Q$. Regard them as residues modulo three. Along each directed edge lift
+the difference of the colors to $+1$ or $-1$. The sum along a two-edge
+walk belongs to $\{-2,0,2\}$, so it is determined by its end colors.
+Replacing the middle vertex by any common neighbor preserves the sum.
+
+Go twice around level zero in order. The total is twice an odd integer.
+Number the $2m$ positions cyclically. Move the even positions to level
+one, keeping their indices $j$, then the odd positions to level two.
+Continue alternately until adjacent positions are on levels $L-1,L$.
+Each move preserves the sum by the common-neighbor observation, since
+the two flanking indices differ from the moved one by $\pm1$.
+Now replace the positions at level $L-1$ by $o$. The resulting walk
+alternates between $o$ and its neighbors and has sum zero, a contradiction.
+
+\paragraph{Making the product fit.}
+We adapt the alternating latitudes in \cite[Lemma~7]{MS}. We need
+enough edges across columns while ruling out every edge within a column,
+and exactly five neighbors for an additional vertex. For $0<t\le1/100$
+put
+\[
+ \ell=1-20t^2,\quad a=(\ell-t^2/4)/2,\quad b=a+3t^2,\quad
+ q=\ell-b+t^2/4 .
+\]
+Choose $\phi\in(0,\pi/2)$ by
+\begin{equation}\label{eq:pole}
+              a^2+b^2+2ab\cos\phi=\ell^2-t^2/2 .
+\end{equation}
+This is possible since $a^2+b^2<1/2<\ell^2-t^2/2$ and
+$a+b=\ell+11t^2/4$. Take the least odd $m>2\pi/t$ and the least
+integer $L>\pi/t$. On the unit sphere in $\R^3$ let $p$ be the
+north pole and $u_j$ the equatorial vector of longitude $j(\pi-\pi/m)$.
+These vectors are distinct because $(m-1)/2$ is coprime to $m$.
+Represent $o$ by $p$ and set
+\[
+ \alpha_k=\frac{k}{L}(\pi/2-\phi),\qquad
+ x_{k,j}=\cos\alpha_k\,u_j-(-1)^{L-k}\sin\alpha_k\,p .
+\]
+Level $L$ is at angular distance $\phi$ from $-p$ and all lower levels
+are farther away. For any edge $xy$ of $Q$ away from $o$, the angle
+between $x$ and $-y$ is at most $\pi/m+(\pi/2-\phi)/L<t$, by following
+a parallel and a meridian.
+
+For $1\le i\le5$, take the following points in $\R^3\oplus\R$.
+\[
+    y_i=(bp,(i-3)t),\qquad (a x_{k,j},(i-3)t),\qquad v=(-qp,0).
+\]
+They are distinct and lie in $B$ since $0<q<a<b$ and
+$b^2+4t^2<1/4$. The distances from $v$ to $y_i$ are at least
+$b+q>\ell$, while its squared distances to all other points are at most
+\[
+             (a+q)^2+4t^2=(\ell-11t^2/4)^2+4t^2<\ell^2 .
+\]
+In one column the level points are at distances at most $2a<\ell$
+from one another. Their squared distances from the corresponding $y_i$
+are at most $\ell^2-t^2/2$ by \eqref{eq:pole}, with equality at level $L$.
+Thus every copy of a last-level point is adjacent to the copies of $o$
+in all other columns. For any other edge $xy$ of $Q$, copies in
+distinct columns have squared distance at least
+\[
+ 4a^2-a^2|x+y|^2+t^2
+ \ \ge\ (\ell-t^2/4)^2-a^2t^2+t^2>\ell^2 .
+\]
+Consequently $H$ contains the spanning product of Section~2 and any
+additional edges join distinct columns.
+
+\paragraph{Four colors suffice even with the extra edges.}
+Color every point, including $v$, by the vertex of a regular tetrahedron
+on the unit sphere of $\R^3$ maximizing its inner product with the
+direction of the first three coordinates. Break ties arbitrarily. The
+maximum is at least $1/3$ because the centered ball of radius $1/3$
+lies in the tetrahedron. Indeed, the distinct vertices have pairwise
+inner product $-1/3$. Two directions $x,y$ receiving the same color
+therefore satisfy $|x+y|\ge2/3$ and $|x-y|^2\le32/9$. With
+$r,s\in\{a,b,q\}$ their respective radii in the first three coordinates,
+the squared distance of the two points is at most
+\[
+    (r-s)^2+rs|x-y|^2+16t^2
+       \le36t^4+8/9+16t^2 <\ell^2.
+\]
+These four colors suffice and the critical subgraphs require all four.
+
+\paragraph{How many points are necessary in the ball?}
+The construction uses $5m(L+1)+6=O(t^{-2})=O((1-\ell)^{-1})$ points.
+We give a direct lower bound. If a finite $X\subset B$ has
+$G_\ell(X)$ not $3$-colorable and $1/2<\ell<1$, then
+\begin{equation}\label{eq:lower}
+                 |X|\ \ge\ \frac{(\ell-1/2)^2}{1-\ell^2}.
+\end{equation}
+
+Project orthogonally onto a uniformly random two-plane through zero.
+For fixed $x\ne0$, the ratio $|Px|^2/|x|^2$ is uniform on $[0,1]$.
+Indeed, by rotational invariance we can instead use a uniform direction,
+obtained by normalizing four independent standard Gaussians. The sums
+of squares in the first and last pairs are independent exponentials of
+the same rate by polar coordinates. Conditional on their sum, the first
+is uniform from zero to that sum.
+
+If \eqref{eq:lower} fails, \eqref{eq:ball} and the union bound give a
+projection with $|Px|>\delta$ for every nonisolated vertex. Assign three
+colors by sectors of angle $120^\circ$ in the plane, breaking ties
+arbitrarily. Nonisolated vertices $x,y$ of one color satisfy
+\[
+ |P(x+y)|^2\ge (|Px|-|Py|)^2+|Px|\,|Py|>\delta^2,
+\]
+so cannot be adjacent. Isolated vertices can be colored arbitrarily.
+This contradiction proves \eqref{eq:lower}. Condition (ii) requires a
+$4$-critical subgraph, so the lower bound applies. This proves
+Theorem~\ref{thm:ball}.
+
+The order of this lower bound also follows by combining the odd-walk
+estimate above with the classical $O(\sqrt n)$ bound on the length of
+a shortest odd cycle in an $n$-vertex $4$-chromatic graph, applied to
+$F_v$ \cite[p.~1]{ES}.
+
+\section{How many entries must change?}
+
+We return to the wheel construction of Section~3.
+
+Following \cite[p.~1]{B}, call a $5$-coloring of $H$ \emph{extendible}
+if a color is available for $v$. Measure distance by the number of vertices
+on which two colorings differ, without requiring a sequence of swaps.
+
+\begin{proposition}\label{prop:cost}
+The distance from $c$ to the nearest extendible coloring is $2m+6$.
+\end{proposition}
+
+\begin{proof}
+We first give a formula valid for the exact product $H=Q\times K_5$
+for any finite connected $5$-colorable graph $Q$ with at least two
+vertices, with $v$ adjacent precisely to the five
+entries of any specified row. For a proper $5$-coloring $d$ of $Q$ let
+$S_x=\{d_y:xy\in E(Q)\}$. The distance in question is
+\[
+                         \min_d\ \sum_{x\in V(Q)} |S_x|.
+\]
+Indeed, in any extendible coloring each row has a repeated color. As in
+the three-column argument, a row using all five colors would force all
+rows to agree with it, leaving no color for $v$. Choose a repeated color
+$d_x$ in each row $x$. No neighbor of $x$ in $Q$ can use $d_x$ anywhere
+in its row, so $d$ properly colors $Q$. In row $x$ at least the columns
+in $S_x$ must change.
+
+Conversely, for any such $d$, start from $c$ and in each row $x$
+change precisely the entries in columns $S_x$ to $d_x$. Each new color
+is absent from every adjacent row, and unchanged entries still obey
+the column rule. Every row omits a color since $S_x$ is nonempty
+and excludes $d_x$. This proves the formula.
+
+For the wheel this costs at least three entries at the hub and at least
+two at every rim vertex. A rim vertex costs an extra entry if its two
+rim neighbors have different labels. There are at least three such
+vertices. Indeed, in steps of two around the rim we still traverse a
+single cycle. Its labels take at least three values, so they change
+along at least three edges. This gives at least $2m+3$ changes on the
+rim and three at the hub. Equality holds by labeling the first $m-1$
+rim vertices alternately $1,2$, the last $3$, and the hub $4$. Only
+the last vertex and its two neighbors incur the extra cost.
+\end{proof}
+
+For $m=5$ the table lists the columns to be changed to each row's label,
+starting with $1,2,3,4,5$ in each row.
+\[
+\begin{array}{c|ccccc|c}
+ \text{row} & 1&2&3&4&5 &\text{hub}\\ \hline
+ \text{label} & 1&2&1&2&3&4\\
+ \text{columns}& 2,3,4 &1,4&2,4&1,3,4&1,2,4&1,2,3
+\end{array}
+\]
+Thus $16$ entries change and color $1$ is available for $v$.
+
+\paragraph{More than half the entries.}
+At the same threshold in the same $K$, replace each rim entry $(x,i)$
+by $k$ independent copies, $k\ge1$, keeping the hub row and $v$ fixed.
+Between groups use all edges or none according to the original graph.
+For each copied entry take $k$ distinct positive parameters near $t$,
+including $t$, in the formula of Section~3. The threshold stays at
+$\ell(t)$. All original comparisons are strict, so by continuity they
+persist simultaneously, and copies of one entry stay pairwise nonadjacent.
+Distinct parameters give distinct norms in the first three coordinates.
+The original points remain, preserving diameter one.
+
+Copying the coloring preserves connectivity on two columns since each
+copy has a neighbor there. For each pair keep the original path and
+critical subgraphs. Use as $U$ all entries of the other three columns.
+A $3$-coloring restricts to one on the old $U$, so all three conditions
+persist. Selecting copy number $r$ at every rim entry gives the original
+graph for each $1\le r\le k$. Each selection costs at least $2m+3$
+rim changes, with at least three more at the common hub. Copying the
+coloring attaining equality gives the exact distance
+$k(2m+3)+3$. For $m=5$ this is $13k+3$ out of $25k+5$ entries.
+
+\newpage
+\section{Edges forced to be shorter than one}
+
+As in \cite[Theorem~1.3]{B}, one can ask whether all the edges
+could be diameters in another realization. Here we use the original
+$H$ without extra copies.
+
+\begin{proposition}
+Under any injection of $V(H)$ into a set of diameter one in $\R^4$,
+at least $4m-8$ edges of $H$ have length less than one.
+\end{proposition}
+
+\begin{proof}
+Call a rim entry good if it lies at distance one from the four hub
+entries outside its column, and bad otherwise. Each bad entry accounts for at least
+one short edge to the hub. If at most one column has three or more
+good entries, there are at most $m+8$ good entries, as required.
+
+Otherwise in each of two such columns choose three good entries. The
+three in one column lie on a common sphere centered at a hub entry,
+so are noncollinear. Their unit spheres intersect in a circle containing
+the four hub entries outside that column. Indeed, subtracting squared
+distance equations gives a plane, and a sphere meets this plane in at
+least four points. The two circles share three points and coincide.
+Thus all five hub entries lie on a circle.
+
+A point at distance one from any three hub entries is on the plane
+through the center perpendicular to the circle's plane and hence has
+distance one from all five. Thus every bad rim entry
+accounts for at least two short edges to the hub. The good entries
+themselves lie on a common circle in this perpendicular plane.
+
+Consider adjacent rim rows with $a\le b$ good entries respectively.
+Each of the $a$ has at least $b-1$ edges to good entries of the other
+row and at most two of them can be diameters, by the circle property.
+Including half the short edges from both rows to the hub gives at least
+\[
+                    10-a-b+a\max(0,b-3)\ \ge\ 4
+\]
+short edges in this count. For $b\le3$ use $a+b\le6$, and for
+$b=4,5$ the expression is $6,5+a$, respectively. Summing around
+the rim counts at least $4m$ short edges without duplication.
+\end{proof}
+
+\paragraph{Contributions and scope.}
+Siyuan Li organized this project and set its goals and review criteria.
+OpenAI Codex with GPT models developed the construction and proofs,
+wrote this paper and carried out the internal reviews. There has been
+no independent human verification. We make no claim of priority or
+optimality for the size of the example or the short-edge bound.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{B} S{\l}awomir Borzdy\'nski (contributor),
+\emph{Kempe chains in near-diameter graphs in four dimensions},
+\href{https://hexagonmath.org/pdf/2612.11433v1}{Hexagon 2612.11433v1}
+(2026).
+
+\bibitem{ES} L. Esperet and M. Stehl\'ik,
+\emph{The width of quadrangulations of the projective plane},
+\href{https://arxiv.org/abs/1509.07716v2}{arXiv:1509.07716v2} (2017).
+
+\bibitem{GL} D. Greenwell and L. Lov\'asz,
+\href{https://doi.org/10.1007/BF01886093}{\emph{Applications of product colouring}},
+Acta Math. Acad. Sci. Hungar. \textbf{25} (1974), 335--340.
+
+\bibitem{GNRT} A. Gujgiczer, R. Naserasr, Rohini S and S Taruni,
+\emph{Winding number and circular 4-coloring of signed graphs},
+\href{https://arxiv.org/abs/2307.04652v2}{arXiv:2307.04652v2} (2024).
+
+\bibitem{KM} M. Kahle and F. Martinez-Figueroa,
+\emph{The chromatic number of random Borsuk graphs},
+\href{https://arxiv.org/abs/1901.08488v2}{arXiv:1901.08488v2} (2019).
+
+\bibitem{M} B. Mohar,
+\href{https://doi.org/10.1007/978-3-7643-7400-6_22}{\emph{Kempe equivalence of colorings}},
+in \emph{Graph Theory in Paris}, Trends in Mathematics, Birkh\"auser,
+Basel, 2006, 287--297.
+\bibitem{MS} T. M\"uller and M. Stehl\'ik,
+\href{https://doi.org/10.37236/8462}{\emph{Generalised Mycielski graphs and the
+Borsuk--Ulam theorem}}, Electron. J. Combin. \textbf{26}(4) (2019), \#P4.8.
+\end{thebibliography}
+\end{document}
